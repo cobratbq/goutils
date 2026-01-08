@@ -4,20 +4,28 @@
 
 package assert
 
-func False(expected bool) {}
+import "github.com/cobratbq/goutils/types"
 
-func True(expected bool) {}
+func False(_ bool) {}
 
-func Any[T comparable](actual T, values ...T) {}
+func True(_ bool) {}
 
-func Equal[T comparable](v1, v2 T) {}
+func Any[T comparable](_ T, _ ...T) {}
 
-func Unqual[T comparable](v1, v2 T) {}
+func None[T comparable](_ T, _ ...T) {}
 
-func Positive[T types.SignedInteger](v T) {}
+func Equal[T comparable](_, _ T) {}
 
-func NonNegative[T types.SignedInteger](v T) {}
+func EqualSlices[S ~[]E, E comparable](_, _ S) {}
 
-func Negative[T types.SignedInteger](v T) {}
+func EqualMaps[M1, M2 ~map[K]V, K, V comparable](_ M1, _ M2) {}
 
-func NonPositive[T types.SignedInteger](v T) {}
+func Unqual[T comparable](_, _ T) {}
+
+func Positive[T types.SignedInteger](_ T) {}
+
+func NonNegative[T types.SignedInteger](_ T) {}
+
+func Negative[T types.SignedInteger](_ T) {}
+
+func NonPositive[T types.SignedInteger](_ T) {}

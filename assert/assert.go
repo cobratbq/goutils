@@ -34,6 +34,14 @@ func Any[T comparable](actual T, values ...T) T {
 	panic("assertion failed: expected one of specified values")
 }
 
+func None[T comparable](actual T, values ...T) T {
+	if !slices.Contains(values, actual) {
+		return actual
+	}
+	log.TracelnDepth(1, "assert.None:", actual)
+	panic("assertion failed: expected none of specified values")
+}
+
 func Equal[T comparable](v1, v2 T) {
 	if v1 != v2 {
 		log.TracelnDepth(1, "assert.Equal:", v1, v2)
