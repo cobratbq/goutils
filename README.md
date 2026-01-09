@@ -32,6 +32,11 @@ Some functions may be trivial, but that is not the point. These functions exist 
 
 _Don't repeat yourself_ may be explained differently for different use cases: the first is in utility functions. The second in the repeated use of literals that may be captured as constants or variables, such that a change of value need only be updated at a single location. The utilities provided here do not, in any way, reduce the DRY burden for the repeated use of literal values, e.g. originating in a specification.
 
+## Build-flags
+
+- `disable_assert`: disable assertions, i.e. use NOOP-implementations.
+- `tracelog`: enable logging with `Trace…`-functions.
+
 ## Package notes
 
 ### `std/builtin`
