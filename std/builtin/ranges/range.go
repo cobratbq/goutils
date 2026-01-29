@@ -12,11 +12,11 @@ import (
 )
 
 // Len returns the length of a range.
-func Len[E types.Number](range_ [2]E) int {
+func Len[E types.Number](range_ [2]E) uint64 {
 	if range_[1] < range_[0] {
 		return 0
 	}
-	return int(range_[1]-range_[0]) + 1
+	return uint64(range_[1]-range_[0]) + 1
 }
 
 // Contains checks whether a value is contained in a range. (inclusive)
@@ -38,7 +38,6 @@ func Overlaps[E types.Number](r1, r2 [2]E) bool {
 }
 
 // Merge merges two overlapping ranges. (Ranges must overlap.)
-// FIXME needs testing
 func Merge[E types.Number](r1, r2 [2]E) [2]E {
 	if r1[1] < r1[0] || r2[1] < r2[0] {
 		panic("empty ranges do not overlap")
@@ -53,7 +52,6 @@ func Merge[E types.Number](r1, r2 [2]E) [2]E {
 }
 
 // MergeAnyOverlapping merges any overlapping ranges of a provided slice of ranges.
-// FIXME needs testing
 func MergeAnyOverlapping[E types.Number](ranges [][2]E) [][2]E {
 	initial, reduced := [][2]E{}, ranges
 	merged := make(map[[2]E]struct{})
@@ -79,7 +77,6 @@ func MergeAnyOverlapping[E types.Number](ranges [][2]E) [][2]E {
 }
 
 // Expand expands a range into its individidual elements. (inclusive)
-// FIXME needs testing
 func Expand[E types.Number](range_ [2]E) []E {
 	if range_[1] < range_[0] {
 		return []E{}
