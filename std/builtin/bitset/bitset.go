@@ -65,7 +65,7 @@ func Remove(bitset []uint, idx uint) {
 //	var mybitset [40]uint
 //	mybitset = [40]uint{}
 func Clear(bitset []uint) {
-	for i := 0; i < len(bitset); i++ {
+	for i := range bitset {
 		bitset[i] = 0
 	}
 }
