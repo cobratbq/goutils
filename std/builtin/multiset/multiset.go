@@ -86,6 +86,11 @@ func Remove[K comparable, C types.UnsignedInteger](multiset map[K]C, e K) {
 	}
 }
 
+// Remove all elements, regardless of amount, from the multiset.
+func RemoveAll[K comparable, C types.UnsignedInteger](multiset map[K]C, e K) {
+	delete(multiset, e)
+}
+
 // RemoveN decrements the count of an element by `n`. The element count must be at least `n`,
 // otherwise the function panics.
 func RemoveN[K comparable, C types.UnsignedInteger](multiset map[K]C, e K, n C) {
