@@ -8,6 +8,7 @@ import (
 	"io"
 	"log"
 	"os"
+	"strings"
 )
 
 const defaultFlags = log.Ltime | log.LUTC | log.Lmicroseconds
@@ -35,18 +36,65 @@ func Debugln(args ...any) {
 	debuglog.Output(calldepth, fmt.Sprintln(args...))
 }
 
+// numDigits returns number of digits in a uint decimal value.
+// (NOTE: this is copied from builtin, to avoid import-cycle.)
+func numDigits(v int) int {
+	switch {
+	case v < 10:
+		return 1
+	case v < 100:
+		return 2
+	case v < 1000:
+		return 3
+	case v < 10000:
+		return 4
+	case v < 100000:
+		return 5
+	case v < 1000000:
+		return 6
+	case v < 10000000:
+		return 7
+	case v < 100000000:
+		return 8
+	case v < 1000000000:
+		return 9
+	case v < 10000000000:
+		return 10
+	case v < 100000000000:
+		return 11
+	case v < 1000000000000:
+		return 12
+	case v < 10000000000000:
+		return 13
+	case v < 100000000000000:
+		return 14
+	case v < 1000000000000000:
+		return 15
+	case v < 10000000000000000:
+		return 16
+	case v < 100000000000000000:
+		return 17
+	case v < 1000000000000000000:
+		return 18
+	default:
+		return 19
+	}
+}
+
 // DebuglnSlice prints each entry in `data` on a new line. Every debug-line is prefixed with `prefix`.
 func DebuglnSlice[T any](prefix string, data []T) {
+	size := numDigits(len(data))
 	for i, e := range data {
-		debuglog.Output(calldepth, fmt.Sprintln(prefix, i, "->", e))
+		debuglog.Output(calldepth, fmt.Sprintln(prefix, strings.Repeat(" ", size-numDigits(i)), i, "->", e))
 	}
 }
 
 // DebuglnSliceAsString prints each entry in `data` on a new line. Every debug-line is prefixed with `prefix`.
 // Each line of data (bytes), are printed as ANSI characters, thus converted to a string.
 func DebuglnSliceAsString(prefix string, data [][]byte) {
+	size := numDigits(len(data))
 	for i, e := range data {
-		debuglog.Output(calldepth, fmt.Sprintln(prefix, i, "->", string(e)))
+		debuglog.Output(calldepth, fmt.Sprintln(prefix, strings.Repeat(" ", size-numDigits(i)), i, "->", string(e)))
 	}
 }
 
